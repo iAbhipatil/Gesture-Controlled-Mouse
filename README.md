@@ -49,7 +49,7 @@ gesture-controlled-mouse/
 
 # Step 1: Clone the repository
 
-git clone https://github.com/your-username/gesture-controlled-mouse.git
+git clone https://github.com/iAbhipatil/gesture-controlled-mouse.git
 cd gesture-controlled-mouse
 
 # Step 2: Install dependencies
@@ -62,7 +62,7 @@ python main.py
 
 
 # Gesture Controls
-![alt text](image.png)
+![alt text](assets/image.png)
 
 # Usage Guidelines
 
