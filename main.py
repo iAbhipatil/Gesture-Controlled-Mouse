@@ -3,10 +3,10 @@ import mediapipe as mp
 import pyautogui
 import time
 
-# ================= SAFETY =================
-pyautogui.FAILSAFE = True   # Move mouse to top-left to stop program
+# Move mouse to top-left to stop program
+pyautogui.FAILSAFE = True   
 
-# ================= INITIALIZATION =================
+# INITIALIZATION
 mp_hands = mp.solutions.hands
 hands = mp_hands.Hands(
     max_num_hands=1,
@@ -26,13 +26,13 @@ smoothening = 7
 
 # Cooldown for key actions
 last_action_time = 0
-cooldown = 1.2  # seconds
+cooldown = 1.2 #sec
 
 gesture_name = "None"
 
 print("Program is running... Show your hand to the camera!")
 
-# ================= MAIN LOOP =================
+# MAIN LOOP
 while True:
     success, img = cap.read()
     if not success:
@@ -49,7 +49,7 @@ while True:
                 img, hand_landmarks, mp_hands.HAND_CONNECTIONS
             )
 
-            # -------- LANDMARKS --------
+            # LANDMARKS 
             lm = hand_landmarks.landmark
 
             index_tip = lm[8]
@@ -67,7 +67,7 @@ while True:
             thumb_tip = lm[4]
             thumb_joint = lm[2]
 
-            # -------- FINGER STATES --------
+            # FINGER STATES
             fingers = [
                 1 if thumb_tip.x < thumb_joint.x else 0,
                 1 if index_tip.y < index_joint.y else 0,
@@ -78,9 +78,9 @@ while True:
 
             current_time = time.time()
 
-            # ================= GESTURES =================
+            # GESTURES
 
-            # ☝️ INDEX FINGER ONLY → MOUSE MOVE
+            # INDEX FINGER ONLY → MOUSE MOVE
             if fingers == [0, 1, 0, 0, 0]:
                 gesture_name = "Mouse Move"
 
@@ -94,13 +94,13 @@ while True:
 
                 prev_x, prev_y = curr_x, curr_y
 
-            # ✋ OPEN PALM → NEXT PAGE
+            # OPEN PALM → NEXT PAGE
             elif fingers == [1, 1, 1, 1, 1] and current_time - last_action_time > cooldown:
                 gesture_name = "Next Page"
                 pyautogui.press("pagedown")
                 last_action_time = current_time
 
-            # ✊ FIST → PREVIOUS PAGE
+            # FIST → PREVIOUS PAGE
             elif fingers == [0, 0, 0, 0, 0] and current_time - last_action_time > cooldown:
                 gesture_name = "Previous Page"
                 pyautogui.press("pageup")
@@ -109,7 +109,7 @@ while True:
             else:
                 gesture_name = "None"
 
-    # ================= UI OVERLAY =================
+    # UI OVERLAY 
     cv2.rectangle(img, (0, 0), (350, 60), (0, 0, 0), -1)
     cv2.putText(
         img,
